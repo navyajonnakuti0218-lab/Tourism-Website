@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Edit Package</title>
+
+<style>
+
+body{
+    font-family:Arial,sans-serif;
+    background:#f5f5f5;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    width:450px;
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,.2);
+}
+
+h2{
+    text-align:center;
+}
+
+input,textarea{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+textarea{
+    height:100px;
+    resize:none;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:orange;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+button:hover{
+    background:darkorange;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h2>Edit Package</h2>
+
+<form th:action="@{/admin/update-package}"
+      th:object="${tourPackage}"
+      method="post">
+
+    <input type="hidden" th:field="*{id}">
+
+    <input type="text"
+           th:field="*{placeName}"
+           placeholder="Place Name"
+           required>
+
+    <textarea
+        th:field="*{description}"
+        placeholder="Description"
+        required></textarea>
+
+    <input type="number"
+           th:field="*{price}"
+           placeholder="Price"
+           required>
+
+    <input type="text"
+           th:field="*{image}"
+           placeholder="Image URL"
+           required>
+<input type="text"
+       th:field="*{duration}"
+       placeholder="Duration">
+
+<input type="text"
+       th:field="*{transport}"
+       placeholder="Transport">
+
+<input type="text"
+       th:field="*{hotel}"
+       placeholder="Hotel">
+    <button type="submit">
+        Update Package
+    </button>
+
+</form>
+
+</div>
+
+</body>
+</html>

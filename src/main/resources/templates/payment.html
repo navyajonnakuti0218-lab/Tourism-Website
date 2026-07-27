@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Payment</title>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<style>
+
+body{
+    font-family:Arial,sans-serif;
+    background:#f5f5f5;
+}
+
+.container{
+    width:400px;
+    margin:80px auto;
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,.2);
+}
+
+h2{
+    text-align:center;
+}
+
+p{
+    font-size:18px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#28a745;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    font-size:16px;
+    margin-top:20px;
+}
+
+button:hover{
+    background:#218838;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h2>Payment</h2>
+
+<p><b>Package :</b> <span th:text="${placeName}"></span></p>
+
+<p><b>Amount :</b> ₹ <span id="amount" th:text="${price}"></span></p>
+
+<button id="payBtn">
+    Pay Now
+</button>
+
+</div>
+
+<script>
+
+document.getElementById("payBtn").onclick = function () {
+
+    let amount = document.getElementById("amount").innerText;
+
+    fetch("/create-order", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            amount: amount
+        })
+    })
+    .then(response => response.json())
+    .then(order => {
+
+        var options = {
+
+            key: "rzp_test_TIWFAFVunx4ix0",
+
+            amount: order.amount,
+
+            currency: order.currency,
+
+            name: "Tourism Website",
+
+            description: "Tour Package Booking",
+
+            order_id: order.id,
+
+            handler: function (response) {
+
+    alert("Payment Successful!");
+
+    window.location.href =
+        "/book?placeName=[[${placeName}]]&price=[[${price}]]"
+        + "&paymentId=" + response.razorpay_payment_id;
+
+}
+
+        };
+
+        var rzp = new Razorpay(options);
+
+        rzp.open();
+
+    });
+
+};
+
+</script>
+
+</body>
+</html>

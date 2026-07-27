@@ -1,0 +1,52 @@
+package com.tourismwebsite.tourismwebsite.controller;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.*;
+
+import com.tourismwebsite.tourismwebsite.model.User;
+import com.tourismwebsite.tourismwebsite.service.UserService;
+
+@Controller
+public class UserController {
+
+    @Autowired
+    private UserService userService;
+
+    @GetMapping("/register")
+    public String registerPage(Model model) {
+        model.addAttribute("user", new User());
+        return "register";
+    }
+
+    @PostMapping("/register")
+    public String registerUser(@ModelAttribute User user) {
+        userService.registerUser(user);
+        return "redirect:/login";
+    }
+
+    @GetMapping("/login")
+    public String loginPage() {
+        return "login";
+    }
+
+    @PostMapping("/login")
+public String loginUser(@RequestParam String username,
+                        @RequestParam String password) {
+
+    User user = userService.login(username, password);
+
+    if (user != null) {
+        return "redirect:/";
+    }
+
+    return "redirect:/login";
+}
+
+@GetMapping("/logout")
+public String logout() {
+    return "redirect:/login";
+}
+
+}

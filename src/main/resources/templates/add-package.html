@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Add Tour Package</title>
+
+<style>
+
+body{
+    font-family:Arial,sans-serif;
+    background:#f5f5f5;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    width:450px;
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,.2);
+}
+
+h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+input,textarea{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+    border:1px solid #ccc;
+    border-radius:5px;
+    font-size:15px;
+}
+
+textarea{
+    resize:none;
+    height:100px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#28a745;
+    color:white;
+    border:none;
+    border-radius:5px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#218838;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h2>Add Tour Package</h2>
+
+<form th:action="@{/admin/add-package}"
+      th:object="${tourPackage}"
+      method="post">
+
+    <input type="text"
+           th:field="*{placeName}"
+           placeholder="Place Name"
+           required>
+
+    <textarea
+        th:field="*{description}"
+        placeholder="Description"
+        required></textarea>
+
+    <input type="number"
+           th:field="*{price}"
+           placeholder="Price"
+           required>
+    <input type="text"
+       th:field="*{duration}"
+       placeholder="Duration (Example: 5 Days)">
+    <input type="text"
+       th:field="*{transport}"
+       placeholder="Transport (Example: Bus / Flight)">
+    <input type="text"
+       th:field="*{hotel}"
+       placeholder="Hotel (Example: 3 Star / 5 Star)">      
+    <input type="text"
+           th:field="*{image}"
+           placeholder="Image URL"
+           required>
+
+    <button type="submit">
+        Add Package
+    </button>
+
+</form>
+
+</div>
+
+</body>
+</html>

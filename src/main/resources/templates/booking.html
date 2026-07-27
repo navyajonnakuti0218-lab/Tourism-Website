@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Book Tour</title>
+
+    <style>
+        body{
+            font-family:Arial,sans-serif;
+            background:#f4f4f4;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+        }
+
+        .box{
+            width:400px;
+            background:white;
+            padding:25px;
+            border-radius:10px;
+            box-shadow:0 0 10px rgba(0,0,0,.2);
+        }
+
+        input{
+            width:100%;
+            padding:10px;
+            margin:10px 0;
+            border:1px solid #ccc;
+            border-radius:5px;
+        }
+
+        button{
+            width:100%;
+            padding:12px;
+            background:green;
+            color:white;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:darkgreen;
+        }
+    </style>
+
+</head>
+<body>
+
+<div class="box">
+
+<h2>Book Tour</h2>
+
+<form th:action="@{/book}" th:object="${booking}" method="post">
+
+    <input type="text" th:field="*{customerName}" placeholder="Your Name" required>
+
+    <input type="text" th:field="*{phone}" placeholder="Phone Number" required>
+
+    <input type="date" th:field="*{travelDate}" required>
+
+    <input type="number" th:field="*{persons}" placeholder="No. of Persons" required>
+
+    <input type="text"
+       th:field="*{placeName}"
+       readonly>
+
+    <input type="text"
+       th:field="*{price}"
+       readonly>
+
+    <input type="hidden" th:field="*{paymentId}">
+
+<input type="hidden" th:field="*{paymentStatus}">   
+
+    <button type="submit">Confirm Booking</button>
+
+</form>
+
+</div>
+
+</body>
+</html>
